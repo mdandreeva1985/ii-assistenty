@@ -254,3 +254,8 @@ a{color:inherit}
 @media (max-width:900px){.hero__stack{height:380px;max-width:520px}}
 @media (max-width:620px){.hero__stack{height:300px}.md__pic--real{min-height:0;aspect-ratio:320/210}}
 .md__pic--real .fan{top:22%}
+.ex-vars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-16px 0 24px}
+.ex-vars:empty{display:none}
+.chip--sm{font-size:13px;padding:6px 14px}
+.chip--sm.is-on{background:var(--accent);border-color:var(--accent)}
+.card__body .list--dot{margin-bottom:16px}
