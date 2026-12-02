@@ -222,3 +222,28 @@ a{color:inherit}
   .flip__text{font-size:16px;padding:14px 18px}
   .price b{font-size:38px}
 }
+
+/* подробнее */
+.card__body .card__result{margin:0 0 16px}
+.btn--more{margin-top:auto;width:100%;font:inherit;font-weight:700;cursor:pointer}
+.card--wide .btn--more{width:auto;align-self:flex-start}
+.hero__ny{display:inline-block;font-size:14px;background:#eaf3ec;color:#2f5c3c;border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.md{border:0;padding:0;border-radius:24px;max-width:860px;width:calc(100% - 32px);max-height:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.md::backdrop{background:rgba(43,36,32,.55)}
+.md__x{position:absolute;top:10px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.md__in{display:grid;grid-template-columns:1fr 1.2fr}
+.md__pic{background:var(--soft)}
+.md__pic svg{display:block;width:100%;height:100%;min-height:260px}
+.md__body{padding:32px}
+.md__body h3{font-size:24px;padding-right:32px}
+.md__body h4{margin:18px 0 10px;font-size:16px}
+.md__lead{color:var(--muted);margin:0}
+.md__body .list li{font-size:15px}
+.md__body .card__result{margin:0 0 12px}
+.md__set{font-size:14px;color:var(--muted);margin:0 0 16px}
+.md__btns{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:720px){
+  .md__in{grid-template-columns:1fr}
+  .md__pic svg{min-height:0}
+  .md__body{padding:22px}
+}
