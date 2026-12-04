@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Генерирует отдельные страницы ассистентов и страницу всех наборов для сайта ii-assistenty."""
+"""Генерирует отдельные страницы ассистентов для сайта ii-assistenty."""
 import re, sys, os, html
 
 REPO = sys.argv[1]
@@ -113,7 +113,7 @@ def footer(depth):
   <div class="wrap foot__in">
     <span>© 2026 ИИ-ассистенты для жизни</span>
     <nav>
-      <a href="{depth}nabory/">Все наборы</a>
+      <a href="{depth}">Набор ИИ-ассистентов</a>
       <a href="https://mdandreeva1985.github.io/privacy.html">Политика конфиденциальности</a>
       <a href="https://mdandreeva1985.github.io/oferta.html">Оферта</a>
     </nav>
@@ -321,7 +321,7 @@ def assistant_page(slug, ic, name, p):
 </section>
 '''
     body = head(d['title'], d['desc'], '../')
-    body += header('../', [('#umeet', 'Что умеет'), ('#kak', 'Как это работает'), ('#voprosy', 'Вопросы'), ('../nabory/', 'Все наборы')])
+    body += header('../', [('#umeet', 'Что умеет'), ('#kak', 'Как это работает'), ('#voprosy', 'Вопросы'), ('../', 'Весь набор')])
     body += f'''
 <main>
 
@@ -392,7 +392,7 @@ def assistant_page(slug, ic, name, p):
     <div class="others">
 {others(slug)}
     </div>
-    <p class="center"><a class="ex-link" href="../nabory/">Все наборы ИИ-ассистентов →</a></p>
+    <p class="center"><a class="ex-link" href="../">Весь набор из 4 ассистентов →</a></p>
   </div>
 </section>
 '''
@@ -401,67 +401,7 @@ def assistant_page(slug, ic, name, p):
     return body
 
 
-def hub_page():
-    life = '\n'.join(f'''        <a class="other" href="../{slug}/"><span class="other__pic"><svg viewBox="0 0 320 210"><use href="#pic-{p}"/></svg></span><span class="other__name"><span class="ic">{ic}</span>{name}</span><span class="other__go">Подробнее →</span></a>''' for slug, ic, name, p in ASSIST)
-    mama = [('🌙', 'ИИ-ассистент по сказкам', 'Сказка с вашим ребёнком в главной роли, PDF', ['tale8-01', 'tale8-03', 'tale8-05']),
-            ('🖍', 'ИИ-ассистент по раскраскам', 'Раскраска по интересам ребёнка, PDF', ['color-1', 'color-3', 'color-5']),
-            ('📅', 'ИИ-ассистент по календарям', 'Семейный календарь с вашими фото, PDF', ['cal-01', 'cal-02', 'cal-05'])]
-    mama_html = '\n'.join(f'''        <div class="other other--static"><span class="other__pic card__pic--real"><span class="fan">{''.join(f'<img src="../img/{i}.jpg" alt="" loading="lazy">' for i in imgs)}</span></span><span class="other__name"><span class="ic">{ic}</span>{n}</span><span class="other__sub">{s}</span></div>''' for ic, n, s, imgs in mama)
-    body = head('Все наборы ИИ-ассистентов', 'Готовые ИИ-ассистенты для жизни и для работы: выберите свой набор.', '../')
-    body += header('../', [('#zhizn', 'Для жизни'), ('#rabota', 'Для работы')])
-    body += f'''
-<main>
-
-<section class="hero hero--short">
-  <div class="wrap center">
-    <p class="label">Все наборы</p>
-    <h1>Готовые ИИ-ассистенты: <em>выберите свой набор</em></h1>
-    <p class="lead narrow">Каждый ассистент сам ведёт разговор и выдаёт готовый результат. Вставьте его в привычный чат: Алиса, ГигаЧат, DeepSeek, ChatGPT или Gemini.</p>
-  </div>
-</section>
-
-<!-- ДЛЯ ЖИЗНИ -->
-<section class="section section--soft" id="zhizn">
-  <div class="wrap">
-    <div class="set">
-      <div class="set__head">
-        <div>
-          <p class="label">Набор 1 · 4 ассистента</p>
-          <h2>ИИ-ассистенты <em>для жизни</em></h2>
-          <p class="muted">Образ из своих вещей, ужин по фото холодильника, разбор договора и личный помощник под любую задачу.</p>
-        </div>
-        <div class="set__buy">
-          <div class="price"><s>4 900 ₽</s><b>2 490 ₽</b></div>
-          <a class="btn buy" href="../#nabor">Купить набор</a>
-          <a class="ex-link" href="../">Страница набора →</a>
-        </div>
-      </div>
-      <div class="others others--4">
-{life}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ДЛЯ РАБОТЫ -->
-<section class="section" id="rabota">
-  <div class="wrap">
-    <div class="soon">
-      <p class="label">Набор 2 · скоро</p>
-      <h2>ИИ-ассистенты <em>для работы</em></h2>
-      <p>Отдельная линейка для экспертов и предпринимателей. Следите за новостями в моём Telegram-канале.</p>
-    </div>
-  </div>
-</section>
-{author()}'''
-    body += footer('../')
-    body += tail('../', [x[3] for x in ASSIST])
-    return body
-
-
 for slug, ic, name, p in ASSIST:
     os.makedirs(os.path.join(REPO, slug), exist_ok=True)
     open(os.path.join(REPO, slug, 'index.html'), 'w', encoding='utf-8').write(assistant_page(slug, ic, name, p))
-os.makedirs(os.path.join(REPO, 'nabory'), exist_ok=True)
-open(os.path.join(REPO, 'nabory', 'index.html'), 'w', encoding='utf-8').write(hub_page())
 print('ok')
