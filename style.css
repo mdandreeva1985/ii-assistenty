@@ -331,3 +331,114 @@ a.other:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(80,50,30,.0
   .hero__chat{padding:18px}
   .result{flex-direction:column;align-items:flex-start}
 }
+
+/* =========================================================
+   СТИЛЬ «ИНДИГО + СТЕКЛО» (с 2026-12-04, общий стиль проекта)
+   ========================================================= */
+:root{
+  --bg:#eef0f8;
+  --soft:#e4e7f6;
+  --card:#ffffff;
+  --ink:#0d0f3d;
+  --muted:#5f6488;
+  --line:#dde0f0;
+  --accent:#5b5bff;
+  --accent-ink:#ffffff;
+  --accent-soft:#e3e4ff;
+  --green:#4b4bff;
+  --indigo:#08084a;
+  --indigo2:#1f2bff;
+  --radius:22px;
+}
+body{background:var(--bg);font-family:Manrope,system-ui,sans-serif}
+em{font-family:inherit;font-style:normal;font-weight:800;color:var(--accent)}
+h1,h2,h3{letter-spacing:-.02em}
+
+/* тёмный индиго фон со светящимися полосами */
+.top,.hero,.section--accent{
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 46px,rgba(120,130,255,.10) 46px 48px,rgba(255,255,255,0) 48px 92px),
+    radial-gradient(120% 90% at 50% 110%,rgba(60,80,255,.85),rgba(31,43,255,0) 60%),
+    linear-gradient(180deg,var(--indigo) 0%,#0b0f78 55%,#1a22d8 100%);
+  color:#fff;
+}
+.top{background:rgba(8,8,74,.92);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .nav a{color:rgba(255,255,255,.72)}
+.top .nav a:hover{color:#fff}
+.logo{color:#fff}
+.logo em{color:#a9adff}
+.snow{display:none}
+
+.hero{padding:84px 0 88px}
+.hero::before{content:"";position:absolute;left:-120px;top:40px;width:360px;height:360px;border:2px dashed rgba(169,173,255,.35);border-radius:50%;pointer-events:none}
+.hero .label,.section--accent .label{color:#c9ccff}
+.hero em,.section--accent em{color:#a9adff}
+.hero .lead,.hero__note{color:rgba(255,255,255,.78)}
+.hero .btn--ghost{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.hero .btn--ghost:hover{border-color:#fff}
+
+/* метка-«чип» */
+.label{background:rgba(91,91,255,.10);color:var(--accent);border-radius:999px;padding:6px 14px;letter-spacing:.04em;text-transform:none;font-size:13px}
+.hero .label,.section--accent .label{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}
+
+/* кнопки */
+.btn{background:var(--accent);border-color:var(--accent);box-shadow:0 10px 30px rgba(91,91,255,.35)}
+.btn:hover{box-shadow:0 14px 36px rgba(91,91,255,.5)}
+.btn--ghost{background:transparent;box-shadow:none}
+.top .btn--small{box-shadow:0 0 24px rgba(91,91,255,.6)}
+
+/* стеклянные карточки на тёмном */
+.hero__chat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 30px 80px rgba(10,10,90,.5),0 0 60px rgba(91,91,255,.35)}
+.hero__chat-t{color:rgba(255,255,255,.7)}
+.bubble--ai{background:rgba(255,255,255,.92);color:var(--ink)}
+.bubble--me{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(91,91,255,.45)}
+.hero__card{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.9);box-shadow:0 30px 70px rgba(5,5,60,.55),0 0 50px rgba(91,91,255,.3);padding:6px}
+.hero__card svg{border-radius:12px}
+
+/* светлые секции */
+.section--soft{background:#e6e9f7}
+.card,.feat,.steps li,.faq,.compare__col,.role,.other,.keep__list{border:1px solid #fff;box-shadow:0 10px 30px rgba(30,35,120,.06)}
+.card:hover,a.other:hover{box-shadow:0 20px 50px rgba(30,35,120,.14)}
+.card__result{background:var(--accent-soft)}
+.feat__ic,.card__icon{background:linear-gradient(145deg,#eef0ff,#cfd2ff);box-shadow:inset 0 2px 0 #fff,0 6px 16px rgba(91,91,255,.25)}
+.feats .feat:first-child{background:linear-gradient(160deg,#1f2bff,#0b0f9a);color:#fff;border-color:transparent;box-shadow:0 20px 50px rgba(31,43,255,.35)}
+.feats .feat:first-child p{color:rgba(255,255,255,.8)}
+.feats .feat:first-child .feat__ic{background:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.compare__col--good{border:2px solid var(--accent)}
+.steps__n{font-family:inherit;font-style:normal;font-weight:800;color:var(--accent)}
+.result{border-color:var(--accent);box-shadow:0 10px 30px rgba(91,91,255,.12)}
+.faq summary::after{color:var(--accent)}
+.role__ic{background:var(--accent-soft)}
+.ais span{background:#fff;color:var(--ink)}
+.pains__pic{border:1px solid #fff;box-shadow:0 30px 60px rgba(30,35,120,.15)}
+
+/* корзинка на индиго */
+.basket{background:rgba(255,255,255,.96);box-shadow:0 30px 80px rgba(5,5,60,.5),0 0 60px rgba(91,91,255,.35);color:var(--ink)}
+.basket .label{background:rgba(91,91,255,.10);color:var(--accent);border:0}
+.basket em{color:var(--accent)}
+.basket__list li{background:var(--bg)}
+.basket__list li.is-cur{background:var(--accent-soft);outline-color:var(--accent)}
+.basket__right{border-color:var(--line)}
+.price b{color:var(--accent)}
+.section--accent .h2{color:#fff}
+.section--accent .price s{color:rgba(255,255,255,.6)}
+.section--accent .price b{color:#fff}
+.section--accent .price__note{color:rgba(255,255,255,.75)}
+.basket .price s{color:var(--muted)}
+.basket .price b{color:var(--accent)}
+.basket .price__note{color:var(--muted)}
+
+/* автор */
+.author__photo{font-family:inherit;font-style:normal;font-weight:800;background:linear-gradient(160deg,#1f2bff,#0b0f9a);color:#fff;box-shadow:0 20px 50px rgba(31,43,255,.35)}
+.author__role{color:var(--accent)}
+.soc a{border-color:#fff}
+.soon{border-color:#c9cdf0;background:rgba(255,255,255,.4)}
+
+/* окно «подробнее» */
+.md__pic{background:#e6e9f7}
+.md::backdrop{background:rgba(8,8,74,.6)}
+
+.foot{background:var(--indigo);color:rgba(255,255,255,.65);border-top:0}
+.foot a{color:rgba(255,255,255,.85)}
+.foot .soc a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.foot .soc a:hover{background:var(--accent)}
