@@ -3,7 +3,8 @@
 import re, sys, os, html
 
 REPO = sys.argv[1]
-src = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
+SET = 'dlya-zhizni'  # папка набора «для жизни»: mdandreeva.ru/dlya-zhizni/
+src = open(os.path.join(REPO, SET, 'index.html'), encoding='utf-8').read()
 
 def pic(name):
     m = re.search(r'(<g id="pic-%s">.*?\n    </g>)' % name, src, re.S)
@@ -325,7 +326,7 @@ def assistant_page(slug, ic, name, p):
   </div>
 </section>
 '''
-    body = head(d['title'], d['desc'], '../')
+    body = head(d['title'], d['desc'], '../../')
     body += header('../', [('#umeet', 'Что умеет'), ('#kak', 'Как это работает'), ('#voprosy', 'Вопросы'), ('../', 'Весь набор')])
     body += f'''
 <main>
@@ -402,11 +403,11 @@ def assistant_page(slug, ic, name, p):
 </section>
 '''
     body += footer('../')
-    body += tail('../', [x[3] for x in ASSIST])
+    body += tail('../../', [x[3] for x in ASSIST])
     return body
 
 
 for slug, ic, name, p in ASSIST:
-    os.makedirs(os.path.join(REPO, slug), exist_ok=True)
-    open(os.path.join(REPO, slug, 'index.html'), 'w', encoding='utf-8').write(assistant_page(slug, ic, name, p))
+    os.makedirs(os.path.join(REPO, SET, slug), exist_ok=True)
+    open(os.path.join(REPO, SET, slug, 'index.html'), 'w', encoding='utf-8').write(assistant_page(slug, ic, name, p))
 print('ok')

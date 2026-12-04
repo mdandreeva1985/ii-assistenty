@@ -442,3 +442,19 @@ h1,h2,h3{letter-spacing:-.02em}
 .foot a{color:rgba(255,255,255,.85)}
 .foot .soc a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 .foot .soc a:hover{background:var(--accent)}
+
+/* главная: продукты */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid #fff;border-radius:var(--radius);padding:26px;text-decoration:none;box-shadow:0 10px 30px rgba(30,35,120,.06);transition:transform .2s,box-shadow .2s}
+a.prod:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(30,35,120,.14)}
+a.prod:first-child{background:linear-gradient(160deg,#1f2bff,#0b0f9a);color:#fff;box-shadow:0 20px 50px rgba(31,43,255,.35)}
+a.prod:first-child em{color:#c9ccff}
+a.prod:first-child .prod__s{color:rgba(255,255,255,.8)}
+a.prod:first-child .other__go{color:#fff}
+.prod__ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#eef0ff,#cfd2ff);display:grid;place-items:center;font-size:26px;box-shadow:inset 0 2px 0 #fff,0 6px 16px rgba(91,91,255,.25)}
+.prod__t{font-weight:800;font-size:20px;line-height:1.25}
+.prod__s{color:var(--muted);font-size:15px;flex:1}
+.prod .other__go{padding:0}
+.prod--soon .soon-badge{align-self:flex-start}
+@media (max-width:900px){.prods{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.prods{grid-template-columns:1fr}}
