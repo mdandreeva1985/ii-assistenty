@@ -275,3 +275,59 @@ a{color:inherit}
 .hero__card--2{top:110px;right:0;transform:rotate(3deg);z-index:3}
 .hero__card--3{top:220px;left:8%;transform:rotate(-2deg);z-index:2;width:60%}
 @media (max-width:620px){.cards{grid-template-columns:1fr}.hero__card--3{top:170px}}
+
+/* ===== отдельные страницы ассистентов ===== */
+.hero__chat-t{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero__chat .bubble b{font-weight:800}
+.hero--short{padding:56px 0 40px}
+.hero--short h1{font-size:clamp(30px,4.6vw,48px)}
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pains__list li{font-size:17px;margin-bottom:14px}
+.pains__pic{border-radius:var(--radius);overflow:hidden;border:6px solid #fff;box-shadow:0 20px 50px rgba(80,50,30,.12);transform:rotate(2deg)}
+.pains__pic svg{display:block;width:100%;height:auto}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.feat__ic{width:52px;height:52px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.role{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.role__ic{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.role__t{font-size:14px;color:var(--muted)}
+.role__r{font-weight:800}
+.result{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin-top:24px}
+.result__ic{font-size:36px}
+.result p{margin:0}
+.basket__list a{text-decoration:none}
+.basket__list a:hover{color:var(--accent)}
+.basket__list li.is-cur{background:var(--accent-soft);outline:2px solid var(--accent)}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.others--4{grid-template-columns:repeat(4,1fr)}
+.other{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.other:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(80,50,30,.08)}
+.other__pic svg{display:block;width:100%;height:auto}
+.other__name{font-weight:800;padding:16px 18px 4px}
+.other__sub{color:var(--muted);font-size:14px;padding:0 18px 18px}
+.other__go{color:var(--accent);font-weight:700;font-size:14px;padding:0 18px 18px;margin-top:auto}
+.set{background:var(--card);border-radius:28px;padding:32px;box-shadow:0 20px 50px rgba(80,50,30,.06)}
+.section--soft .set{background:var(--bg)}
+.set__head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap}
+.set__head h2{font-size:clamp(24px,3.2vw,34px)}
+.set__head .muted{margin:0;max-width:600px}
+.set__buy{display:flex;flex-direction:column;align-items:center}
+.set__buy .ex-link{margin-top:8px;font-size:14px}
+.soon-badge{background:var(--soft);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--muted)}
+.card__page{display:block;text-align:center;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+@media (max-width:900px){
+  .pains{grid-template-columns:1fr}
+  .feats,.roles,.others,.others--4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .feats,.roles,.others,.others--4{grid-template-columns:1fr}
+  .pains__pic{transform:none}
+  .set{padding:20px}
+  .set__buy{width:100%}
+  .set__buy .btn{width:100%}
+  .hero__chat{padding:18px}
+  .result{flex-direction:column;align-items:flex-start}
+}
