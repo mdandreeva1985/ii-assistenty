@@ -60,7 +60,7 @@ def header(depth, nav):
 
 def basket(current=None):
     items = ''.join(
-        f'\n          <li{" class=\"is-cur\"" if slug == current else ""}><span>{ic}</span><a href="../{slug}/">{name.replace("ИИ-ассистент", "Ассистент")}</a></li>'
+        f'\n          <li{" class=\"is-cur\"" if slug == current else ""}><span>{ic}</span><a href="../{slug}/">{name.replace("ИИ-ассистент", "ассистент").replace("ии-", "").capitalize() if False else (name.replace("ИИ-ассистент", "Ассистент") if name.startswith("ИИ") else name.replace("ИИ-ассистент", "ассистент"))}</a></li>'
         for slug, ic, name, _ in ASSIST)
     label = 'Этот ассистент входит в набор' if current else 'Специальная цена'
     return f'''
